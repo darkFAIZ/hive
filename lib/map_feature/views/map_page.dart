@@ -33,6 +33,7 @@ class _MapPageState extends State<MapPage> {
         ),
       ),
       appBar: AppBar(
+        backgroundColor: Color.fromARGB(255, 255, 212, 144),
         title: Text('Maps'),
         centerTitle: true,
         actions: [CircleAvatar(backgroundColor: Colors.amber)],
@@ -101,6 +102,7 @@ class _MapPageState extends State<MapPage> {
         },
       ),
       bottomNavigationBar: NavigationBar(
+        backgroundColor: Color.fromARGB(255, 255, 212, 144),
         destinations: [
           NavigationDestination(icon: Icon(Icons.map), label: 'Maps'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),

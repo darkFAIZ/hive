@@ -16,13 +16,13 @@ class SearchBarWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           margin: const EdgeInsets.only(top: 25, left: 16, right: 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Color.fromARGB(255, 255, 212, 144),
             borderRadius: BorderRadius.circular(30), // Rounded pill shape is more minimal
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)],
           ),
           child: TextField(
             decoration: const InputDecoration(
-              hintText: 'Search Kos...',
+              hintText: 'Search',
               border: InputBorder.none,
               icon: Icon(Icons.search, color: Colors.grey),
             ),
