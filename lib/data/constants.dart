@@ -25,4 +25,20 @@ class KTextStyle {
     color: Colors.black87,
     fontWeight: FontWeight.bold,
   );
+  static const TextStyle historyTitle = TextStyle(
+    color: Color.fromARGB(255, 0, 91, 14),
+    fontWeight: FontWeight.bold,
+    fontSize: 24,
+  );
+  static const TextStyle historyDate = TextStyle(
+    color: Color.fromARGB(255, 255, 139, 69),
+    fontWeight: FontWeight.bold,
+    fontSize: 24,
+  );
+  static const TextStyle historyParagraph = TextStyle(
+    color: Color.fromARGB(255, 255, 139, 69),
+    fontWeight: FontWeight.bold,
+    fontSize: 14,
+    height: 1.3,
+  );
 }

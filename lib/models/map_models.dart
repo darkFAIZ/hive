@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 
+enum FacilityType { hospital, police }
+
 class Kos {
   final String id;
   final String name;
@@ -25,4 +27,16 @@ class SafePath {
   final List<String> properties; // e.g., 'lighted', 'crowded'
 
   SafePath({required this.id, required this.points, required this.properties});
+}
+
+class Facility {
+  final String name;
+  final LatLng location;
+  final FacilityType type;
+
+  Facility({
+    required this.name,
+    required this.location,
+    required this.type,
+  });
 }

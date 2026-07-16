@@ -20,11 +20,12 @@ class _NavBarWidgetState extends State<NavBarWidget> {
           backgroundColor: Color.fromARGB(255, 255, 212, 144),
           destinations: [
             NavigationDestination(icon: Icon(Icons.map), label: 'Maps'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+            NavigationDestination(icon: Icon(Icons.person), label: 'SeekMe'),
+            NavigationDestination(icon: Icon(Icons.person), label: 'History'),
             NavigationDestination(icon: Icon(Icons.settings), label: 'BitBee'),
           ],
           onDestinationSelected: (value) {
-            if (value == 2) {
+            if (value == 3) {
               Navigator.push(
                 context,
                 MaterialPageRoute(

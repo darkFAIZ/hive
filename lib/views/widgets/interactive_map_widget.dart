@@ -34,8 +34,7 @@ class InteractiveMapWidget extends StatelessWidget {
               onPressed: () {
                 if (nameController.text.trim().isNotEmpty) {
                   final newKos = Kos(
-                    id: DateTime.now().millisecondsSinceEpoch
-                        .toString(),
+                    id: DateTime.now().millisecondsSinceEpoch.toString(),
                     name: nameController.text.trim(),
                     location: point,
                   );
@@ -119,9 +118,7 @@ class InteractiveMapWidget extends StatelessWidget {
                           .map(
                             (path) => Polyline(
                               points: path.points,
-                              color: _getPathColor(
-                                path.properties,
-                              ),
+                              color: _getPathColor(path.properties),
                               strokeWidth: 4.0,
                             ),
                           )
@@ -154,9 +151,10 @@ class InteractiveMapWidget extends StatelessWidget {
                             (area) => Polygon(
                               points: area.points,
                               color: area.areaColor,
-                              borderColor: area.areaColor.withValues(alpha: 1.0),
-                              borderStrokeWidth:
-                                  1,
+                              borderColor: area.areaColor.withValues(
+                                alpha: 1.0,
+                              ),
+                              borderStrokeWidth: 1,
                             ),
                           )
                           .toList(),
@@ -186,6 +184,28 @@ class InteractiveMapWidget extends StatelessWidget {
                           .toList(),
                     );
                   },
+                );
+              },
+            ),
+            // Public Facilities (Hospitals & Police)
+            ValueListenableBuilder<List<Facility>>(
+              valueListenable: mapState.facilities,
+              builder: (context, facilityList, child) {
+                return MarkerLayer(
+                  markers: facilityList.map((facility) {
+                    final isHospital = facility.type == FacilityType.hospital;
+                    return Marker(
+                      point: facility.location,
+                      width: 40,
+                      height: 40,
+                      // Tap logic can be added here later if you want popups
+                      child: Icon(
+                        isHospital ? Icons.local_hospital : Icons.local_police,
+                        color: isHospital ? Colors.red : Colors.blueGrey[800],
+                        size: 28,
+                      ),
+                    );
+                  }).toList(),
                 );
               },
             ),
