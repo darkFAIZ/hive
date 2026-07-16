@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hive/data/notifiers.dart';
 import 'package:hive/views/pages/map_page.dart';
+import 'package:hive/views/pages/profile_page.dart';
+import 'package:hive/views/widgets/nav_bar_widget.dart';
+
+List<Widget> pages = [MapPage(), ProfilePage()];
 
 class WidgetTree extends StatelessWidget {
   const WidgetTree({super.key});
@@ -7,20 +12,36 @@ class WidgetTree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: Drawer(
+        child: Column(
+          children: [
+            DrawerHeader(child: Text('HEADER')),
+            ListTile(title: Text('Content 1')),
+            ListTile(title: Text('Content 2')),
+            ElevatedButton(
+              onPressed: () {
+                debugPrint('Drawer Button Pressed');
+              },
+              child: Text('Drawer Button'),
+            ),
+          ],
+        ),
+      ),
       appBar: AppBar(
-        title: Text('Map'),
+        backgroundColor: Color.fromARGB(255, 255, 212, 144),
+        title: Text('Maps'),
         centerTitle: true,
-        actions: [CircleAvatar(minRadius: 20)],
-        actionsPadding: EdgeInsets.only(right: 10.0),
+        actions: [CircleAvatar(backgroundColor: Colors.amber)],
+        actionsPadding: EdgeInsets.only(right: 20),
       ),
-      drawer: Drawer(child: ListTile()),
-      body: MapPage(),
-      bottomNavigationBar: NavigationBar(
-        destinations: [
-          NavigationDestination(icon: Icon(Icons.map), label: 'Map'),
-          NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
-        ],
+      body: 
+      ValueListenableBuilder(
+        valueListenable: selectedPageNotifier,
+        builder: (context, value, child) {
+          return pages.elementAt(value);
+        },
       ),
+      bottomNavigationBar: NavBarWidget(),
     );
   }
 }

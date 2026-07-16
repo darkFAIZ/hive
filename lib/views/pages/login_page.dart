@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:hive/data/constants.dart';
+import 'package:hive/views/widget_tree.dart';
 import 'package:hive/views/widgets/apple_continue_widget.dart';
 import 'package:hive/views/widgets/continue_widget.dart';
 import 'package:hive/views/widgets/divider_widget.dart';
 import 'package:hive/views/widgets/email_widget.dart';
 import 'package:hive/views/widgets/footer_widget.dart';
 import 'package:hive/views/widgets/google_continue_widget.dart';
-import 'package:hive/views/pages/map_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -21,7 +21,7 @@ class _LoginPageState extends State<LoginPage> {
       context,
       MaterialPageRoute(
         builder: (context) {
-          return MapPage();
+          return WidgetTree();
         },
       ),
     );
