@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hive/map_feature/state/map_state.dart';
-import 'package:hive/map_feature/widgets/interactive_map_widget.dart';
-import 'package:hive/map_feature/widgets/search_bar_widget.dart';
+import 'package:hive/state/map_state.dart';
+import 'package:hive/views/widgets/interactive_map_widget.dart';
+import 'package:hive/views/widgets/search_bar_widget.dart';
 
 class MapPage extends StatefulWidget {
   const MapPage({super.key});

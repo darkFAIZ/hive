@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../state/map_state.dart';
+import '../../state/map_state.dart';
 
 class SearchBarWidget extends StatelessWidget {
   final MapState mapState;

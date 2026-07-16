@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hive/login_feature/views/login_page.dart';
+import 'package:hive/views/pages/login_page.dart';
 
 void main() {
   runApp(const MyApp());

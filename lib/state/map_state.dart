@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hive/map_feature/models/map_models.dart';
+import 'package:hive/models/map_models.dart';
 import 'package:latlong2/latlong.dart';
 
 class MapState {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import '../state/map_state.dart';
-import '../models/map_models.dart';
+import '../../state/map_state.dart';
+import '../../models/map_models.dart';
 
 class InteractiveMapWidget extends StatelessWidget {
   final MapState mapState;

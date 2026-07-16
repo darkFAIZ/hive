@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hive/map_feature/views/map_page.dart';
+import 'package:hive/views/pages/map_page.dart';
 
 class WidgetTree extends StatelessWidget {
   const WidgetTree({super.key});

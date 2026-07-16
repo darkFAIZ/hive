@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:hive/data/constants.dart';
-import 'package:hive/login_feature/widgets/apple_continue_widget.dart';
-import 'package:hive/login_feature/widgets/continue_widget.dart';
-import 'package:hive/login_feature/widgets/divider_widget.dart';
-import 'package:hive/login_feature/widgets/email_widget.dart';
-import 'package:hive/login_feature/widgets/footer_widget.dart';
-import 'package:hive/login_feature/widgets/google_continue_widget.dart';
-import 'package:hive/map_feature/views/map_page.dart';
+import 'package:hive/views/widgets/apple_continue_widget.dart';
+import 'package:hive/views/widgets/continue_widget.dart';
+import 'package:hive/views/widgets/divider_widget.dart';
+import 'package:hive/views/widgets/email_widget.dart';
+import 'package:hive/views/widgets/footer_widget.dart';
+import 'package:hive/views/widgets/google_continue_widget.dart';
+import 'package:hive/views/pages/map_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
