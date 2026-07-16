@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hive/map_feature/views/map_page.dart';
+import 'package:hive/login_feature/views/login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,17 +12,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: Scaffold(
-        appBar: AppBar(title: Text('Map')),
-        body: MapPage(),
-        bottomNavigationBar: NavigationBar(
-          destinations: [
-            NavigationDestination(icon: Icon(Icons.map), label: 'Map'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
-          ],
-        ),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.yellow),
       ),
+      home: LoginPage(),
     );
   }
 }

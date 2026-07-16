@@ -14,7 +14,7 @@ class SearchBarWidget extends StatelessWidget {
         // The existing Search Box
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          margin: const EdgeInsets.only(top: 50, left: 16, right: 16),
+          margin: const EdgeInsets.only(top: 25, left: 16, right: 16),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(30), // Rounded pill shape is more minimal

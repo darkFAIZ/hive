@@ -9,7 +9,6 @@ class InteractiveMapWidget extends StatelessWidget {
 
   const InteractiveMapWidget({super.key, required this.mapState});
 
-  // Helper method to show a dialog and get the Kos name
   void _showAddKosDialog(BuildContext context, LatLng point) {
     final TextEditingController nameController = TextEditingController();
 
@@ -34,15 +33,13 @@ class InteractiveMapWidget extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 if (nameController.text.trim().isNotEmpty) {
-                  // 1. Create the new Kos object
                   final newKos = Kos(
                     id: DateTime.now().millisecondsSinceEpoch
-                        .toString(), // Simple unique ID
+                        .toString(),
                     name: nameController.text.trim(),
                     location: point,
                   );
 
-                  // 2. Update the ValueNotifier with a NEW list to trigger a rebuild
                   mapState.kosList.value = [...mapState.kosList.value, newKos];
 
                   Navigator.pop(context);
@@ -57,7 +54,6 @@ class InteractiveMapWidget extends StatelessWidget {
   }
 
   Color _getPathColor(List<String> properties) {
-    // Convert everything to lowercase for safe checking
     final props = properties.map((e) => e.toLowerCase()).toList();
 
     if (props.contains('dirty') || props.contains('danger')) {
@@ -70,7 +66,6 @@ class InteractiveMapWidget extends StatelessWidget {
       return Colors.green.withValues(alpha: 0.8);
     }
 
-    // Default fallback color
     return Colors.blueAccent.withValues(alpha: 0.8);
   }
 
@@ -84,7 +79,6 @@ class InteractiveMapWidget extends StatelessWidget {
             initialCenter: const LatLng(-6.28, 106.7),
             initialZoom: 14.0,
             onTap: (tapPosition, point) {
-              // Trigger the dialog when tapped in Admin mode
               if (mapState.isAdmin.value) {
                 _showAddKosDialog(context, point);
               }
@@ -127,7 +121,7 @@ class InteractiveMapWidget extends StatelessWidget {
                               points: path.points,
                               color: _getPathColor(
                                 path.properties,
-                              ), // Dynamic color applied here
+                              ),
                               strokeWidth: 4.0,
                             ),
                           )
@@ -137,7 +131,6 @@ class InteractiveMapWidget extends StatelessWidget {
                 );
               },
             ),
-            // 1. Minimalist Base Map (CartoDB Positron)
             TileLayer(
               urlTemplate:
                   'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
@@ -145,7 +138,6 @@ class InteractiveMapWidget extends StatelessWidget {
               userAgentPackageName: 'com.example.hive',
             ),
 
-            // 2. Conditionally Rendered Threat Areas
             ValueListenableBuilder<bool>(
               valueListenable: mapState.showThreatAreas,
               builder: (context, showAreas, child) {
@@ -164,7 +156,7 @@ class InteractiveMapWidget extends StatelessWidget {
                               color: area.areaColor,
                               borderColor: area.areaColor.withValues(alpha: 1.0),
                               borderStrokeWidth:
-                                  1, // Reduced stroke width for cleaner look
+                                  1,
                             ),
                           )
                           .toList(),
@@ -174,7 +166,6 @@ class InteractiveMapWidget extends StatelessWidget {
               },
             ),
 
-            // 3. Conditionally Rendered Safe Paths
             ValueListenableBuilder<bool>(
               valueListenable: mapState.showSafePaths,
               builder: (context, showPaths, child) {
@@ -188,10 +179,8 @@ class InteractiveMapWidget extends StatelessWidget {
                           .map(
                             (path) => Polyline(
                               points: path.points,
-                              color: Colors.blueAccent.withValues(
-                                alpha: 0.8,
-                              ), // Softer color
-                              strokeWidth: 3.0, // Slightly thinner line
+                              color: Colors.black45,
+                              strokeWidth: 3.0,
                             ),
                           )
                           .toList(),
@@ -200,7 +189,6 @@ class InteractiveMapWidget extends StatelessWidget {
                 );
               },
             ),
-            // The markers will now automatically update when kosList changes
             MarkerLayer(
               markers: mapState.filteredKos
                   .map(
