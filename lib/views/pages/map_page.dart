@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive/state/map_state.dart';
+import 'package:hive/views/pages/report_page.dart';
 import 'package:hive/views/widgets/interactive_map_widget.dart';
 import 'package:hive/views/widgets/search_bar_widget.dart';
 
@@ -57,29 +58,48 @@ class _MapPageState extends State<MapPage> {
         Positioned(
           bottom: 16,
           right: 16,
-          child: ValueListenableBuilder<bool>(
+          child: ValueListenableBuilder(
             valueListenable: _mapState.isAdmin,
-            builder: (context, isAdmin, child) {
-              return FloatingActionButton.extended(
+            builder: (context, value, child) {
+              return FloatingActionButton(
                 onPressed: () {
-                  _mapState.isAdmin.value = !isAdmin;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isAdmin
-                            ? 'Exited Admin Mode'
-                            : 'Entered Admin Mode. Tap map to add Kos.',
-                      ),
-                    ),
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) {
+                      return ReportPage();
+                    }),
                   );
                 },
-                backgroundColor: isAdmin ? Colors.red : Colors.blue,
-                icon: Icon(isAdmin ? Icons.admin_panel_settings : Icons.person),
-                label: Text(isAdmin ? 'Admin Mode' : 'User Mode'),
               );
             },
           ),
-        )
+        ),
+        // Positioned(
+        //   bottom: 16,
+        //   right: 16,
+        //   child: ValueListenableBuilder<bool>(
+        //     valueListenable: _mapState.isAdmin,
+        //     builder: (context, isAdmin, child) {
+        //       return FloatingActionButton.extended(
+        //         onPressed: () {
+        //           _mapState.isAdmin.value = !isAdmin;
+        //           ScaffoldMessenger.of(context).showSnackBar(
+        //             SnackBar(
+        //               content: Text(
+        //                 isAdmin
+        //                     ? 'Exited Admin Mode'
+        //                     : 'Entered Admin Mode. Tap map to add Kos.',
+        //               ),
+        //             ),
+        //           );
+        //         },
+        //         backgroundColor: isAdmin ? Colors.red : Colors.blue,
+        //         icon: Icon(isAdmin ? Icons.admin_panel_settings : Icons.person),
+        //         label: Text(isAdmin ? 'Admin Mode' : 'User Mode'),
+        //       );
+        //     },
+        //   ),
+        // )
       ],
     );
   }

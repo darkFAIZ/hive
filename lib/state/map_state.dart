@@ -38,6 +38,7 @@ class MapState {
   final ValueNotifier<bool> isAdmin = ValueNotifier(false);
   final ValueNotifier<bool> showThreatAreas = ValueNotifier(false);
   final ValueNotifier<bool> showSafePaths = ValueNotifier(false);
+  final ValueNotifier<bool> showReport = ValueNotifier(false);
 
   MapState() {
     // Call the fetch method as soon as the state is initialized

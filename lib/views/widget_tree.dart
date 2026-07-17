@@ -1,15 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:hive/data/notifiers.dart';
+import 'package:hive/state/map_state.dart';
 import 'package:hive/views/pages/history_page.dart';
 import 'package:hive/views/pages/login_page.dart';
 import 'package:hive/views/pages/map_page.dart';
 import 'package:hive/views/pages/seek_me_page.dart';
 import 'package:hive/views/widgets/nav_bar_widget.dart';
 
-List<Widget> pages = [MapPage(), SeekMePage(), HistoryPage()];
-
-class WidgetTree extends StatelessWidget {
+class WidgetTree extends StatefulWidget {
   const WidgetTree({super.key});
+
+  @override
+  State<WidgetTree> createState() => _WidgetTreeState();
+}
+
+class _WidgetTreeState extends State<WidgetTree> {
+  final MapState _mapState = MapState();
+  late final List<Widget> pages;
+
+  @override
+  void initState() {
+    super.initState();
+    pages = [
+      MapPage(),
+      SeekMePage(mapState: _mapState),
+      HistoryPage()
+    ];
+  }
+
+  @override
+  void dispose() {
+    _mapState.kosList.dispose();
+    _mapState.threatAreas.dispose();
+    _mapState.safePaths.dispose();
+    _mapState.searchQuery.dispose();
+    _mapState.isAdmin.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +80,7 @@ class WidgetTree extends StatelessWidget {
             if (value == 2) {
               return Text('History');
             } else {
-              return Text('Maps');
+              return Text('HIVE');
             }
           },
         ),
@@ -63,13 +90,12 @@ class WidgetTree extends StatelessWidget {
         ],
         actionsPadding: EdgeInsets.only(right: 20),
       ),
+      bottomNavigationBar: NavBarWidget(mapState: _mapState,),
       body: ValueListenableBuilder(
         valueListenable: selectedPageNotifier,
         builder: (context, value, child) {
           return pages.elementAt(value);
         },
-      ),
-      bottomNavigationBar: NavBarWidget(),
-    );
+      ));
   }
 }
