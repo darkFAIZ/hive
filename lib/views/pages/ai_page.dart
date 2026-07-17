@@ -63,7 +63,11 @@ class AiPage extends StatelessWidget {
                 SizedBox(width: 10),
                 IconButton(
                   color: Color.fromARGB(255, 243, 162, 47),
-                  icon: ImageIcon(AssetImage('assets/images/send.png')),
+                  icon: Image.asset(
+                  'assets/images/send.png',
+                  width: 47,
+                  height: 47,
+                ),
                   onPressed: () {},
                 ),
               ],
