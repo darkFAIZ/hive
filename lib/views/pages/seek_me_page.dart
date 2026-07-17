@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive/state/map_state.dart';
 import 'package:hive/views/widgets/interactive_map_widget.dart';
+import 'package:lottie/lottie.dart';
 
 class SeekMePage extends StatelessWidget {
   final MapState mapState;
@@ -18,6 +19,15 @@ class SeekMePage extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(child: InteractiveMapWidget(mapState: mapState)),
+
+          Center(
+            child: SizedBox(
+              width: 100,
+              height: 100,
+              child: Lottie.asset('assets/lotties/location_loading.json'),
+            ),
+          ),
+
           Positioned(
             top: -30,
             left: 0,
