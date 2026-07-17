@@ -22,9 +22,9 @@ class _WidgetTreeState extends State<WidgetTree> {
   void initState() {
     super.initState();
     pages = [
-      MapPage(),
+      MapPage(mapState: _mapState),
       SeekMePage(mapState: _mapState),
-      HistoryPage()
+      HistoryPage(),
     ];
   }
 
@@ -46,13 +46,14 @@ class _WidgetTreeState extends State<WidgetTree> {
           children: [
             DrawerHeader(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,children: [Icon(Icons.settings), Text('Settings')],
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [Icon(Icons.settings), Text('Settings')],
               ),
             ),
-            ListTile(title: Text('Privacy Policy')),
-            ListTile(title: Text('About')),
-            ListTile(title: Text('Help & Support')),
-            ListTile(title: Text('Favourite')),
+            ListTile(title: Text('Privacy Policy'), onTap: () {}),
+            ListTile(title: Text('About'), onTap: () {}),
+            ListTile(title: Text('Help & Support'), onTap: () {}),
+            ListTile(title: Text('Favourite'), onTap: () {}),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
@@ -90,12 +91,13 @@ class _WidgetTreeState extends State<WidgetTree> {
         ],
         actionsPadding: EdgeInsets.only(right: 20),
       ),
-      bottomNavigationBar: NavBarWidget(mapState: _mapState,),
+      bottomNavigationBar: NavBarWidget(mapState: _mapState),
       body: ValueListenableBuilder(
         valueListenable: selectedPageNotifier,
         builder: (context, value, child) {
           return pages.elementAt(value);
         },
-      ));
+      ),
+    );
   }
 }

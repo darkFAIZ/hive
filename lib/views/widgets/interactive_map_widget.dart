@@ -52,21 +52,11 @@ class InteractiveMapWidget extends StatelessWidget {
     );
   }
 
-  Color _getPathColor(List<String> properties) {
-    final props = properties.map((e) => e.toLowerCase()).toList();
-
-    if (props.contains('dirty') || props.contains('danger')) {
-      return Colors.brown.withValues(alpha: 0.8);
-    }
-    if (props.contains('lighted')) {
-      return Colors.amber.withValues(alpha: 0.9);
-    }
-    if (props.contains('crowded')) {
-      return Colors.green.withValues(alpha: 0.8);
-    }
-
-    return Colors.blueAccent.withValues(alpha: 0.8);
-  }
+  Color _colorForTag(PathTag tag) => switch (tag) {
+    PathTag.notLighted => Colors.indigo.shade700,
+    PathTag.crowded => Colors.green.shade600,
+    PathTag.dirty => Colors.brown.shade600,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -88,105 +78,59 @@ class InteractiveMapWidget extends StatelessWidget {
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
               userAgentPackageName: 'com.example.hive',
             ),
-            ValueListenableBuilder<List<ThreatArea>>(
-              valueListenable: mapState.threatAreas,
-              builder: (context, areas, child) {
-                return PolygonLayer(
-                  polygons: areas
-                      .map(
-                        (area) => Polygon(
-                          points: area.points,
-                          color: area.areaColor,
-                          borderColor: area.areaColor.withValues(alpha: 1.0),
-                          borderStrokeWidth: 2,
-                        ),
-                      )
-                      .toList(),
-                );
-              },
-            ),
-            ValueListenableBuilder<bool>(
-              valueListenable: mapState.showSafePaths,
-              builder: (context, showPaths, child) {
-                if (!showPaths) return const SizedBox.shrink();
 
-                return ValueListenableBuilder<List<SafePath>>(
-                  valueListenable: mapState.safePaths,
-                  builder: (context, paths, child) {
-                    return PolylineLayer(
-                      polylines: paths
-                          .map(
-                            (path) => Polyline(
-                              points: path.points,
-                              color: _getPathColor(path.properties),
-                              strokeWidth: 4.0,
-                            ),
-                          )
-                          .toList(),
-                    );
-                  },
-                );
-              },
-            ),
-            TileLayer(
-              urlTemplate:
-                  'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-              subdomains: const ['a', 'b', 'c', 'd'], // Carto uses subdomains
-              userAgentPackageName: 'com.example.hive',
+            // single path layer:
+            ValueListenableBuilder<List<SafePath>>(
+              valueListenable: mapState.safePaths,
+              builder: (context, allPaths, child) => AnimatedBuilder(
+                animation: Listenable.merge([
+                  mapState.showSafePaths,
+                  mapState.showNotLightedPaths,
+                  mapState.showCrowdedPaths,
+                  mapState.showDirtyPaths,
+                ]),
+                builder: (context, _) {
+                  final visible = mapState.filteredPaths(allPaths);
+                  return PolylineLayer(
+                    polylines: visible.map((path) {
+                      final tag = path.primaryTag;
+                      return Polyline(
+                        points: path.points,
+                        color: _colorForTag(tag),
+                        strokeWidth: tag == PathTag.dirty ? 3.0 : 4.5,
+                        pattern: tag == PathTag.dirty
+                            ? StrokePattern.dashed(segments: const [8, 6])
+                            : const StrokePattern.solid(),
+                      );
+                    }).toList(),
+                  );
+                },
+              ),
             ),
 
+            // single threat layer:
             ValueListenableBuilder<bool>(
               valueListenable: mapState.showThreatAreas,
               builder: (context, showAreas, child) {
-                if (!showAreas) {
-                  return const SizedBox.shrink(); // Hide layer if false
-                }
-
+                if (!showAreas) return const SizedBox.shrink();
                 return ValueListenableBuilder<List<ThreatArea>>(
                   valueListenable: mapState.threatAreas,
-                  builder: (context, areas, child) {
-                    return PolygonLayer(
-                      polygons: areas
-                          .map(
-                            (area) => Polygon(
-                              points: area.points,
-                              color: area.areaColor,
-                              borderColor: area.areaColor.withValues(
-                                alpha: 1.0,
-                              ),
-                              borderStrokeWidth: 1,
-                            ),
-                          )
-                          .toList(),
-                    );
-                  },
+                  builder: (context, areas, child) => PolygonLayer(
+                    polygons: areas
+                        .map(
+                          (area) => Polygon(
+                            points: area.smoothedPoints,
+                            color: area.areaColor,
+                            borderColor: area.borderColor,
+                            borderStrokeWidth: 2.5,
+                          ),
+                        )
+                        .toList(),
+                  ),
                 );
               },
             ),
 
-            ValueListenableBuilder<bool>(
-              valueListenable: mapState.showSafePaths,
-              builder: (context, showPaths, child) {
-                if (!showPaths) return const SizedBox.shrink();
-
-                return ValueListenableBuilder<List<SafePath>>(
-                  valueListenable: mapState.safePaths,
-                  builder: (context, paths, child) {
-                    return PolylineLayer(
-                      polylines: paths
-                          .map(
-                            (path) => Polyline(
-                              points: path.points,
-                              color: Colors.black45,
-                              strokeWidth: 3.0,
-                            ),
-                          )
-                          .toList(),
-                    );
-                  },
-                );
-              },
-            ),
             // Public Facilities (Hospitals & Police)
             ValueListenableBuilder<List<Facility>>(
               valueListenable: mapState.facilities,

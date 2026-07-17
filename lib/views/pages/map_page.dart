@@ -5,7 +5,8 @@ import 'package:hive/views/widgets/interactive_map_widget.dart';
 import 'package:hive/views/widgets/search_bar_widget.dart';
 
 class MapPage extends StatefulWidget {
-  const MapPage({super.key});
+  final MapState mapState;
+  const MapPage({super.key, required this.mapState});
 
   @override
   State<MapPage> createState() => _MapPageState();
@@ -13,7 +14,7 @@ class MapPage extends StatefulWidget {
 
 class _MapPageState extends State<MapPage> {
   // Instantiate the state once for the lifecycle of this page
-  final MapState _mapState = MapState();
+  MapState get _mapState => widget.mapState;
 
   @override
   Widget build(BuildContext context) {
@@ -24,35 +25,45 @@ class _MapPageState extends State<MapPage> {
         Positioned(
           bottom: 16,
           left: 16,
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _mapState.showSafePaths,
-            builder: (context, showPaths, child) {
-              if (!showPaths) return const SizedBox.shrink();
-
-              return Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.92),
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 8,
+                  offset: Offset(0, 2),
                 ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Path Types',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    _LegendItem(color: Colors.black45, text: 'Not Lighted'),
-                    _LegendItem(color: Colors.green, text: 'Crowded'),
-                    _LegendItem(color: Colors.brown, text: 'Dirty'),
-                  ],
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Path Filters',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
-              );
-            },
+                const SizedBox(height: 6),
+                _FilterChip(
+                  label: 'Not Lighted',
+                  color: Colors.indigo.shade700,
+                  notifier: _mapState.showNotLightedPaths,
+                ),
+                _FilterChip(
+                  label: 'Crowded',
+                  color: Colors.green.shade600,
+                  notifier: _mapState.showCrowdedPaths,
+                ),
+                _FilterChip(
+                  label: 'Dirty',
+                  color: Colors.brown.shade600,
+                  notifier: _mapState.showDirtyPaths,
+                ),
+              ],
+            ),
           ),
         ),
         Positioned(
@@ -62,12 +73,21 @@ class _MapPageState extends State<MapPage> {
             valueListenable: _mapState.isAdmin,
             builder: (context, value, child) {
               return FloatingActionButton(
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                child: Image.asset(
+                  'assets/images/report.png',
+                  width: 60,
+                  height: 60,
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) {
-                      return ReportPage();
-                    }),
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return ReportPage();
+                      },
+                    ),
                   );
                 },
               );
@@ -103,36 +123,55 @@ class _MapPageState extends State<MapPage> {
       ],
     );
   }
-
-  @override
-  void dispose() {
-    _mapState.kosList.dispose();
-    _mapState.threatAreas.dispose();
-    _mapState.safePaths.dispose();
-    _mapState.searchQuery.dispose();
-    _mapState.isAdmin.dispose();
-    super.dispose();
-  }
 }
 
-class _LegendItem extends StatelessWidget {
-  const _LegendItem({required this.color, required this.text});
-
+class _FilterChip extends StatelessWidget {
+  final String label;
   final Color color;
-  final String text;
+  final ValueNotifier<bool> notifier;
+  const _FilterChip({
+    required this.label,
+    required this.color,
+    required this.notifier,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 12,
-          height: 12,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    return ValueListenableBuilder<bool>(
+      valueListenable: notifier,
+      builder: (context, active, _) => GestureDetector(
+        onTap: () => notifier.value = !active,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          margin: const EdgeInsets.symmetric(vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: active ? color.withValues(alpha: 0.15) : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: active ? color : Colors.grey.shade300,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: active ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(width: 8),
-        Text(text, style: const TextStyle(fontSize: 12)),
-      ],
+      ),
     );
   }
 }

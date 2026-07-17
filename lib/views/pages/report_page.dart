@@ -184,7 +184,7 @@ class _ReportPageState extends State<ReportPage> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: bgColor.withOpacity(0.5),
+                color: bgColor.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
               ),
               child: Icon(

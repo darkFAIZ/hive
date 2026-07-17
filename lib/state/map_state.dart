@@ -27,10 +27,59 @@ class MapState {
   ]);
 
   final ValueNotifier<List<SafePath>> safePaths = ValueNotifier([
+    // Crowded path — bends along a main road
     SafePath(
       id: 'p1',
-      points: [const LatLng(-6.280, 106.700), const LatLng(-6.278, 106.705)],
-      properties: ['lighted', 'crowded'],
+      points: [
+        LatLng(-6.282891021568776, 106.69977770916172),
+        LatLng(-6.282814183364141, 106.69961482174281),
+        LatLng(-6.28269206547986, 106.69942018508125),
+        LatLng(-6.282476643973672, 106.69912201828053),
+        LatLng(-6.282281804063259, 106.69883213389095),
+        LatLng(-6.281993379623726, 106.69853336103479),
+        LatLng(-6.281770233155922, 106.6983799091569),
+        LatLng(-6.281614877972361, 106.69830886662155),
+        LatLng(-6.2814905937921335, 106.69822645728054),
+      ],
+      properties: ['crowded'],
+    ),
+
+    // Not-lighted path — cuts through a back alley
+    SafePath(
+      id: 'p2',
+      points: [
+        LatLng(-6.282679545451184, 106.69999836963142),
+        LatLng(-6.282487870529447, 106.70012345051497),
+        LatLng(-6.2822599326928055, 106.70027980161939),
+        LatLng(-6.282083798841557, 106.70041009420639),
+        LatLng(-6.281804056720014, 106.70057165701431),
+        LatLng(-6.281653824777878, 106.70062898575259),
+        LatLng(-6.281446608234808, 106.70066025597347),
+        LatLng(-6.281342999932339, 106.70066546767694),
+        LatLng(-6.281234211192544, 106.70066025597347),
+        LatLng(-6.2812083091082975, 106.7006498325665),
+        LatLng(-6.28119276784232, 106.70067067938099),
+        LatLng(-6.280705808403942, 106.70062377404967),
+      ],
+      properties: ['not_lighted'],
+    ),
+
+    // Dirty path — winds past the threat area edge
+    SafePath(
+      id: 'p3',
+      points: [
+        LatLng(-6.2831251525943435, 106.69986718034248),
+        LatLng(-6.2833172265800465, 106.69987570540457),
+        LatLng(-6.283472580487213, 106.69988991384137),
+        LatLng(-6.283627934347993, 106.69990128059081),
+        LatLng(-6.283746568174092, 106.69994390590125),
+        LatLng(-6.283817183533928, 106.69999505627378),
+        LatLng(-6.283893448111787, 106.7001968160765),
+        LatLng(-6.283978186518511, 106.7004525679391),
+        LatLng(-6.284116592553158, 106.70081914560882),
+        LatLng(-6.284223927819983, 106.70105216397252),
+      ],
+      properties: ['dirty'],
     ),
   ]);
 
@@ -38,7 +87,24 @@ class MapState {
   final ValueNotifier<bool> isAdmin = ValueNotifier(false);
   final ValueNotifier<bool> showThreatAreas = ValueNotifier(false);
   final ValueNotifier<bool> showSafePaths = ValueNotifier(false);
+  final ValueNotifier<bool> showNotLightedPaths = ValueNotifier(true);
+  final ValueNotifier<bool> showCrowdedPaths = ValueNotifier(true);
+  final ValueNotifier<bool> showDirtyPaths = ValueNotifier(true);
   final ValueNotifier<bool> showReport = ValueNotifier(false);
+
+  List<SafePath> filteredPaths(List<SafePath> all) {
+    if (!showSafePaths.value) return [];
+    return all.where((p) {
+      switch (p.primaryTag) {
+        case PathTag.notLighted:
+          return showNotLightedPaths.value;
+        case PathTag.crowded:
+          return showCrowdedPaths.value;
+        case PathTag.dirty:
+          return showDirtyPaths.value;
+      }
+    }).toList();
+  }
 
   MapState() {
     // Call the fetch method as soon as the state is initialized
