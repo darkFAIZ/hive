@@ -12,7 +12,7 @@ class HistoryPage extends StatelessWidget {
           Expanded(
             child: ListView.builder(
               padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-              itemCount: 8,
+              itemCount: 16,
               itemBuilder: (context, index) {
                 if (index == 0) {
                   return exampleCard();

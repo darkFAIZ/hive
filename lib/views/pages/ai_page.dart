@@ -10,7 +10,7 @@ class AiPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Color.fromARGB(255, 251, 238, 219),
         title: Text(
-          'HIVE AI',
+          'BitBee',
           style: TextStyle(
             color: Color.fromARGB(255, 132, 108, 60),
           ), // rgba(132, 108, 60)
@@ -26,7 +26,7 @@ class AiPage extends StatelessWidget {
               child: Column(
                 children: [
                   _buildAiMessage(
-                    "Hello I'm HIVE AI, what can I help you today?",
+                    "Hello I'm BitBee! What can I help you today?",
                   ),
                   _buildUserMessage(
                     "Im looking for place to live in Jakarta Barat? im from kalimantan btw.",

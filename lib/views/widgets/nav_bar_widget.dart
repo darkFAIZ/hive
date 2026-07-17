@@ -19,10 +19,10 @@ class _NavBarWidgetState extends State<NavBarWidget> {
         return NavigationBar(
           backgroundColor: Color.fromARGB(255, 255, 212, 144),
           destinations: [
-            NavigationDestination(icon: Icon(Icons.map), label: 'Maps'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'SeekMe'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.settings), label: 'BitBee'),
+            NavigationDestination(icon: Icon(Icons.home), label: 'Maps'),
+            NavigationDestination(icon: ImageIcon(AssetImage('assets/images/SeekMe.png')), label: 'SeekMe'),
+            NavigationDestination(icon: ImageIcon(AssetImage('assets/images/History.png')), label: 'History'),
+            NavigationDestination(icon: ImageIcon(AssetImage('assets/images/BitBee.png')), label: 'BitBee'),
           ],
           onDestinationSelected: (value) {
             if (value == 3) {
