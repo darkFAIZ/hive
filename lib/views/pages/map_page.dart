@@ -79,16 +79,7 @@ class _MapPageState extends State<MapPage> {
               );
             },
           ),
-        ),
-        Positioned(
-          bottom: 80,
-          right: 16,
-          child: FloatingActionButton(
-            onPressed: () {
-              debugPrint('Report Button Clicked');
-            },
-          ),
-        ),
+        )
       ],
     );
   }
